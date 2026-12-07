@@ -1,37 +1,82 @@
+let titel = document.querySelector("#titel");
+titel.textContent = "Welkom!";
+titel.style.color = "blue";
 
-Image
-function setCookie(cname, cvalue, exdays) {
-  const d = new Date();
-  d.setTime(d.getTime() + (exdays2460601000));
-  let expires = "expires="+ d.toUTCString();
-  document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+function begroet(naam) {
+    console.log("Hallo " + naam);
 }
 
-function getCookie(cname) {
-  let name = cname + "=";
-  let decodedCookie = decodeURIComponent(document.cookie);
-  let ca = decodedCookie.split(';');
-  for(let i = 0; i <ca.length; i++) {
-    let c = ca[i];
-    while (c.charAt(0) == ' ') {
-      c = c.substring(1);
-    }
-    if (c.indexOf(name) == 0) {
-      return c.substring(name.length, c.length);
-    }
-  }
-  return "";
+begroet("Sophie");
+
+
+
+
+function berekenLeeftijd(leeftijd) {
+    let volgendJaar = leeftijd + 1;
+    console.log(volgendJaar);
 }
 
-function checkCookie() {
-  let username = getCookie("username");
-  if (username != "") {
-   alert("Welkom terug " + username);
-  } else {
-    username = prompt("Wat is uw naam?", "");
-    if (username != "" & username != null) {
-      setCookie("username", username, 365);
+berekenLeeftijd(17);
+
+
+let leeftijd = 20;
+
+if (leeftijd >= 18) {
+    console.log("Je bent volwassen.");
+} else {
+    console.log("Je bent minderjarig.");
+}
+
+
+
+function controleerCijfer(cijfer) {
+    if (cijfer >= 5.5) {
+        console.log("Je bent geslaagd!");
+    } else {
+        console.log("Je bent gezakt!");
     }
-  }
-} 
-testing
+}
+
+controleerCijfer(7);
+
+
+
+
+function controleerKorting(aankoopbedrag) {
+    if (aankoopbedrag >= 50) {
+        console.log("Je krijgt korting!");
+    } else {
+        console.log("Helaas, geen korting.");
+    }
+}
+
+controleerKorting(65);
+
+
+function begroeting() {
+    const uur = new Date().getHours();
+
+    if (uur >= 6 && uur < 12) {
+        return "Goedemorgen!";
+    } else if (uur >= 12 && uur < 18) {
+        return "Goedemiddag!";
+    } else {
+        return "Goedenavond!";
+    }
+}
+
+document.getElementById("begroeting").textContent = begroeting();
+
+document.getElementById("leeftijdForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const leeftijd = document.getElementById("leeftijd").value;
+
+    if (leeftijd >= 18) {
+        console.log("Je bent volwassen!");
+    } else {
+        console.log("Je bent nog niet volwassen!");
+    }
+});
+
+

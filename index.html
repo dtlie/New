@@ -3,11 +3,23 @@
 <head>
     <link rel="stylesheet" href="hoppa.css">
     <meta charset="UTF-8">
+   
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website</title>
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"><title>Website</title>
 </head>
 <body>
     <header>
+          <h1 id="titel">Hallo wereld!</h1>
+
+    <script>
+        let titel = document.querySelector("#titel");
+
+        titel.textContent = "Welkom!";
+    </script>
+
+        <i class="fa-solid fa-house"></i>
+        <i class="fa-solid fa-bars"></i>
         <h1>dit is mijn website</h1>
         <h2>mijn 2de zin</h2>
     </header>
@@ -21,8 +33,13 @@
         </ul>
     </main>
     <footer>
+        <form id="leeftijdForm">
+            <label>Vul je leeftijd in:</label>
+            <input type="number" id="leeftijd" required>
 
+            <button type="submit">Controleren</button>
+        </form>
     </footer>
 </body>
 </html>
-<script src="script.js"></script>
+ <script src="script.js"></script>
